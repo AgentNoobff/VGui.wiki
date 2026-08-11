@@ -63,4 +63,7 @@ The current source builds with Java 25 and Velocity 4.0.0. PacketEvents, Velocit
 - [Discussions](https://github.com/AgentNoobff/VGUI/discussions)
 - [Security reports](https://github.com/AgentNoobff/VGUI/security/advisories/new)
 
+<details>
+<summary aria-label="Documentation note">&#8203;</summary>
 <small><sub>Some documentation was AI-assisted and may contain minor inaccuracies; please verify details before relying on it.</sub></small>
+</details>
