@@ -111,13 +111,12 @@ Confirm that slots are configured before items, the region character exists in t
 
 ## Javadocs link is unavailable
 
-A separate domain is not required. GitHub Pages must be enabled and the repository must be public for the configured free public site. After visibility changes, run the Javadocs workflow if the public event did not deploy it.
+A separate domain is not required. GitHub Pages is configured for this repository and publishes from the Javadocs workflow. Check the Pages environment and workflow logs if the site is unavailable.
 
 ## Workflow remains queued or skipped
 
 - Build runs on pushes to main, pull requests, and manual dispatch.
 - Dependency review is intentionally skipped while the repository is private.
-- Javadocs are intentionally skipped while the repository is private.
 - Release runs only for tags beginning with `v`.
 
 Check repository Actions permissions, Pages configuration, branch rules, and any environment protection rules.

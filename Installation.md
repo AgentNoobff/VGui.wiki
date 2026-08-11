@@ -126,4 +126,4 @@ The main jar is written to `target/`. Local installation into the Maven cache is
 
 ## Javadocs and domains
 
-A separate domain is not required. GitHub Pages hosts the generated API documentation at [agentnoobff.github.io/VGUI](https://agentnoobff.github.io/VGUI/). The Pages workflow waits while the repository is private and publishes after the repository becomes public and Pages is enabled.
+A separate domain is not required. GitHub Pages hosts the generated API documentation at [agentnoobff.github.io/VGUI](https://agentnoobff.github.io/VGUI/). Pages is configured for this repository with HTTPS, and the workflow publishes from `main` even while the source repository remains private.
