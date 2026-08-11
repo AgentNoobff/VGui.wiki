@@ -4,8 +4,8 @@ This guide installs VGui as a standalone Velocity plugin, adds the API to anothe
 
 ## Requirements
 
-- A Velocity proxy running Java 21
-- A plugin project that targets Java 21
+- A Velocity 4 proxy running Java 25 or newer
+- A plugin project that targets Java 25
 - Maven or Gradle for the dependent plugin
 - VGui on the proxy at runtime
 

@@ -20,7 +20,7 @@ For a shaded integration, call `VGuiBootstrap.loadPacketEvents` in the construct
 
 Check that:
 
-- Java 21 or newer runs the proxy;
+- Java 25 or newer runs the proxy;
 - the jar contains `velocity-plugin.json`;
 - the descriptor `main` points to `VGuiPlatform`;
 - the descriptor version is not an unresolved Maven placeholder;
@@ -60,11 +60,11 @@ Run:
 ./mvnw --version
 ```
 
-The Java runtime must be 21 or newer. Set `JAVA_HOME` to a JDK 21 installation, not a JRE.
+The Java runtime must be 25 or newer. Set `JAVA_HOME` to a JDK 25 or newer installation, not a JRE.
 
-## Build fails while loading Velocity 4 classes
+## Build reports an unsupported class-file version
 
-Velocity 4 targets a newer class-file level than the Java 21 VGui toolchain. Use the dependency version in the project POM. Do not override it to Velocity 4 until the project deliberately raises its Java baseline and updates compatibility testing.
+Velocity 4 and VGui target Java 25. Confirm both `JAVA_HOME` and `./mvnw --version` report JDK 25 or newer; changing only the shell's `java` command may leave Maven on an older JDK.
 
 ## Tests fail while PacketEvents registries initialize
 

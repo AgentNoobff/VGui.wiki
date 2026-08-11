@@ -4,15 +4,13 @@ Compatibility has three different meanings: compile compatibility, protocol code
 
 ## Java
 
-VGui compiles with `--release 21` and requires Java 21 or newer at runtime.
+VGui compiles with `--release 25` and requires Java 25 or newer at runtime.
 
-The Maven Enforcer plugin rejects older Java and Maven environments. The GitHub build workflow uses Temurin 21.
+The Maven Enforcer plugin rejects older Java and Maven environments. The GitHub build workflow uses Temurin 25.
 
 ## Velocity
 
-The project compiles against the newest stable Velocity 3.5 API that remains compatible with the Java 21 toolchain. The exact version is centralized in `pom.xml`.
-
-Velocity 4 is compiled for a newer Java class-file level and cannot be used by the required Java 21 build. It is intentionally excluded from automated major updates until the project raises its Java baseline.
+The project compiles against Velocity 4.0.0. Velocity 4 requires the Java 25 toolchain, so this baseline no longer runs on Java 21. The exact API version is centralized in `pom.xml`.
 
 Compile success against Velocity does not prove every proxy build behaves identically. Test the exact Velocity release used in production.
 
@@ -47,7 +45,7 @@ Backend software can still affect packet order, inventory updates, server switch
 
 | Combination | Status |
 | --- | --- |
-| Java 21 and current Velocity 3.5 line | Build target |
+| Java 25 and Velocity 4.0.0 | Build target |
 | Standalone VGui with internally managed PacketEvents | Supported design |
 | Standalone VGui reusing an existing PacketEvents API | Supported design |
 | Relocated shaded VGui with explicit bootstrap | Supported design, integration-owned testing required |

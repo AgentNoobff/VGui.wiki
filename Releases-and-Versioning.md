@@ -25,7 +25,7 @@ When a `v` tag is pushed, the Release workflow:
 
 1. validates the tag format;
 2. strips the leading `v` for the Maven project version;
-3. runs a clean Java 21 verification build;
+3. runs a clean Java 25 verification build;
 4. copies artifacts to stable asset names;
 5. creates a GitHub Release with generated notes.
 

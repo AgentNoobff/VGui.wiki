@@ -2,7 +2,7 @@
 
 ## Toolchain
 
-- Java 21
+- Java 25
 - included Maven Wrapper
 - Git
 
@@ -41,7 +41,7 @@ Artifact filenames use the Maven project version. GitHub releases rename copies 
 The Build workflow:
 
 1. checks out the exact commit;
-2. installs Temurin 21 with Maven caching;
+2. installs Temurin 25 with Maven caching;
 3. runs Maven Wrapper with batch mode, transfer suppression, and strict checksums;
 4. runs clean compilation, 45 focused tests, packaging, source jar, and Javadoc jar generation;
 5. verifies `velocity-plugin.json` and the main public API class exist in the runtime jar;
@@ -70,7 +70,7 @@ Packet and lifecycle changes still require a live Velocity, backend, and client 
 
 Versions are centralized as POM properties. Dependabot checks Maven and GitHub Actions weekly and groups routine updates.
 
-Major updates that exceed the Java 21 compatibility line are ignored deliberately. Review and remove those limits only as part of a planned baseline change.
+Stable major dependency updates are reviewed deliberately because they can change the Java baseline or runtime contract. Pre-release dependency lines remain excluded from routine automated updates.
 
 ## Documentation source
 
