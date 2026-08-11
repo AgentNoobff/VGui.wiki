@@ -51,7 +51,7 @@ Add a context request id when more than one load may overlap.
 
 ## Packet volume
 
-One slot mutation sends a set-slot packet. Bulk mutations and cancelled clicks send the full window, including the tracked lower inventory.
+One slot mutation sends a set-slot packet. Bulk mutations send the full window, including the tracked lower inventory. Cancelled clicks normally correct only client-predicted slots plus the cursor; large or legacy multi-slot operations use a full refresh.
 
 Choose the update form based on the number of changed slots:
 

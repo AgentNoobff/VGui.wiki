@@ -54,7 +54,7 @@ Places an item by flat slot. The builder rejects out-of-range slots.
 
 ### `item(int row, int column, ViewItem)`
 
-Places by zero-based coordinates. Explicit items are applied after the layout, so they override mapped items at the same slot.
+Places by zero-based coordinates. Rows and columns are validated independently, so an invalid column cannot alias the next row. Explicit items are applied after the layout, so they override mapped items at the same slot.
 
 ### Lifecycle callbacks
 
@@ -73,7 +73,7 @@ Defaults to `true`. Keep it enabled for button-style GUIs.
 
 ### `clickCooldown(Duration)`
 
-Defaults to 50 milliseconds per player. Faster clicks are ignored and resynchronized. A zero duration disables the cooldown.
+Disabled by default. A configured cooldown ignores and corrects faster non-drag clicks; drag phases are never throttled. A zero duration disables the cooldown, and negative durations are rejected.
 
 ### `build()`
 
@@ -119,4 +119,4 @@ public final class HelpView extends ChestView {
 }
 ```
 
-`rows()` and `size()` expose the chest dimensions. Out-of-range `setItem` calls are ignored by this base class, unlike `ViewBuilder.item`, which throws.
+`rows()` and `size()` expose the chest dimensions. The flat `setItem(slot, item)` overload keeps its documented ignore-on-out-of-range behavior; the row/column overload rejects invalid coordinates so they cannot alias another slot.

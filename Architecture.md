@@ -12,8 +12,10 @@ Bootstrap responsibilities:
 - initialize PacketEvents if necessary;
 - create the session manager, inventory tracker, scheduler, and window-id allocator;
 - register client and server packet listeners;
-- register disconnect cleanup;
+- register disconnect and backend-connection cleanup;
 - install the `VGuiService` singleton.
+
+Shutdown unregisters VGui's exact PacketEvents and Velocity listener instances before a shared PacketEvents API can be reused or VGui can be initialized again.
 
 ## Public API
 
@@ -27,12 +29,12 @@ The supported integration boundary is the API package plus `VGuiBootstrap` for s
 
 Opening a view:
 
-1. remove and close the previous proxy session if present;
-2. optionally push its view and context to history;
-3. allocate a proxy window id;
-4. create the new context, session, and contents;
-5. send the open-window packet;
-6. populate initial contents;
+1. validate the replacement and create its context, session, and contents;
+2. install the replacement atomically for the player;
+3. optionally push the previous view, context, and current live title to history;
+4. retire the previous session and run its close callbacks;
+5. stop if a reentrant callback performed a newer transition;
+6. send the open-window packet and populate initial contents;
 7. send a complete window packet;
 8. notify global listeners.
 
@@ -57,11 +59,11 @@ Packets for other window ids are ignored. VGui-originated packets are sent silen
 
 ## ServerPacketBridge
 
-The server bridge observes backend inventory and window behavior. It keeps the player inventory cache current and ends a proxy session when a backend takes over the screen.
+The server bridge observes backend inventory and window behavior. It keeps the player inventory cache current and ends a proxy session when a backend takes over the screen. If VGui opens over a tracked backend container, it first sends that backend the matching client close packet. Reentrant ownership changes are serialized and stale backend open/close packets are suppressed when the proxy reclaimed the screen.
 
 ## InventoryTracker
 
-The tracker stores the 36 main-inventory and hotbar slots required when composing a complete VGui window refresh. Entries are removed on disconnect.
+The tracker stores the 36 main-inventory and hotbar slots required when composing a complete VGui window refresh. A backend-switch generation invalidates the old cache, ignores old-generation updates, and requires a new full window-0 baseline before deltas are accepted. Proxy opens are gated while a connection attempt is in progress, and a completed switch closes any old proxy view before activating the new generation. Entries are removed on disconnect.
 
 It does not replace a backend inventory API.
 
@@ -73,7 +75,9 @@ Only clicks matching the active session window id are treated as VGui interactio
 
 ## State ids
 
-Modern inventory protocols include a state id. VGui increments the session state id for slot and full-window packets and records the client's id in `ClickContext` when available.
+Modern inventory protocols include a state id. VGui increments the session state id
+for slot and full-window packets, rejects and resynchronizes mismatched client ids, and
+records an accepted id in `ClickContext`. Legacy packets without an id remain valid.
 
 ## Full refresh composition
 
@@ -91,4 +95,4 @@ This preserves the lower inventory while making the proxy state authoritative.
 
 ## Error boundaries
 
-Callback and packet-send errors are logged around major extension points. VGui tries to keep cleanup working after an extension throws. Packet protocol changes and incompatible dependencies can still prevent correct operation, which is why live validation remains required.
+Callback and packet-send errors are logged around major extension points. Failed open and live window sends retire the affected session and cancel its tasks. Packet protocol changes and incompatible dependencies can still prevent correct operation, which is why live validation remains required.

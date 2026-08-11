@@ -103,9 +103,15 @@ Pass the result of `loadPacketEvents` to `init`. It records whether this integra
 
 ## PacketEvents choices
 
-If another plugin installs PacketEvents first, the bootstrap reuses it. Otherwise the shaded copy must include all PacketEvents classes required by `VelocityPacketEventsBuilder`, or the proxy must supply a compatible PacketEvents plugin.
+The published VGui artifact already contains the PacketEvents API, Velocity adapter,
+and common runtime modules, so shading it as-is also embeds those classes. Do not add a
+second copy. If an integration deliberately filters them out to use another provider,
+it must make the compatible classes visible before `VGuiBootstrap` loads.
 
-Relocating PacketEvents is a separate design decision. A relocated PacketEvents copy cannot share the ordinary singleton with other plugins. Test ownership and class loading carefully.
+Relocating PacketEvents is a separate design decision. A relocated copy cannot share
+the ordinary singleton with other plugins, and relocation also changes PacketEvents
+types present in VGui's public signatures. Test ownership, linkage, and class loading
+carefully.
 
 ## Descriptor conflict
 
@@ -132,6 +138,6 @@ JitPack may expose resolved coordinates differently inside the local dependency 
 - PacketEvents initializes once;
 - shutdown removes sessions and listeners;
 - no standalone VGui jar is needed;
-- menus work across a backend switch.
+- a backend switch closes the old menu with `OVERRIDDEN`, and menus reopen cleanly afterward.
 
 Shaded deployment has more failure modes than the standalone plugin. Prefer standalone unless self-containment is a real requirement.

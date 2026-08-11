@@ -37,7 +37,7 @@ The `p` character stays unmapped in the view layout. `slots(layout, 'p')` extrac
 contents.pagination().slots(10, 11, 12, 13, 14, 15, 16);
 ```
 
-Every slot is validated against the top inventory. The array is copied. Setting slots resets the page to zero and renders.
+Every slot is validated against the top inventory and duplicate indexes are rejected. The array is copied. Setting slots resets the page to zero and renders.
 
 ## Set items
 

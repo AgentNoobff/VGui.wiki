@@ -16,7 +16,9 @@ Compile success against Velocity does not prove every proxy build behaves identi
 
 ## PacketEvents
 
-The exact stable PacketEvents dependency is centralized in `pom.xml` and updated through Dependabot. It is `provided` because the runtime bootstrap supplies or reuses the API.
+The exact stable PacketEvents dependency is centralized in `pom.xml` and updated
+through Dependabot. The release jar shades the API, Velocity adapter, and common
+runtime modules, but excludes Netty and PacketEvents' own Velocity descriptor.
 
 PacketEvents updates can change wrappers, registries, components, and protocol behavior. A successful build is the first check, not the last.
 
@@ -47,7 +49,7 @@ Backend software can still affect packet order, inventory updates, server switch
 | --- | --- |
 | Java 25 and Velocity 4.0.0 | Build target |
 | Standalone VGui with internally managed PacketEvents | Supported design |
-| Standalone VGui reusing an existing PacketEvents API | Supported design |
+| Standalone VGui beside a separately loaded PacketEvents plugin | Integration-dependent; class-loader and listener behavior require live validation |
 | Relocated shaded VGui with explicit bootstrap | Supported design, integration-owned testing required |
 | Unrelocated standalone and shaded copies together | Unsupported due to singleton and class collision risk |
 | Transaction pass-through without custom inventory logic | Unsafe and unsupported as a complete inventory solution |

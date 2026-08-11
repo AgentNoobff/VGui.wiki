@@ -104,7 +104,9 @@ Confirm that slots are configured before items, the region character exists in t
 
 ## Anvil cancel callback is unexpected
 
-`onCancel` runs for unconfirmed closure but not for `SWITCHED`. Confirmation sets an internal marker before closing. If custom code closes the prompt without using its confirm item, cancellation is expected.
+`onCancel` runs for every unconfirmed closure, including `SWITCHED`. Confirmation sets
+an internal marker before closing. If custom code closes or replaces the prompt
+without using its confirm item, cancellation is expected.
 
 ## Javadocs link is unavailable
 

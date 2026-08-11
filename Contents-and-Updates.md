@@ -77,7 +77,7 @@ Normal `set`, fill, pagination, and title operations already send the required p
 contents.title(Component.text("Page " + pageNumber));
 ```
 
-The client window is opened again with the same id and type, then the full contents are resent. Use title changes sparingly because they cost more than a single slot update.
+The client window is opened again with the same id and type, then the full contents are resent. The live title is retained if this view enters back history. Use title changes sparingly because they cost more than a single slot update.
 
 ## Repeating tasks
 
@@ -147,6 +147,6 @@ For changing filters or pages, also capture a request token in `ViewContext` so 
 - A fill or `batch`: one full window packet.
 - `refresh`: one full window packet.
 - `title`: open-window plus one full window packet.
-- A cancelled click: one full resync after handlers.
+- A cancelled click: targeted slot/cursor corrections; large or legacy multi-slot changes use one full resync.
 
 Group related mutations, avoid cosmetic updates faster than players can perceive, and do not call `refresh` after methods that already refresh.

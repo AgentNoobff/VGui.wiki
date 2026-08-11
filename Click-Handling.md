@@ -6,15 +6,15 @@ VGui decodes client inventory packets into `ClickContext`, applies global vetoes
 
 For a click targeting the current VGui window:
 
-1. VGui reads the view's transaction cancellation policy.
-2. The per-player click cooldown is checked.
-3. Raw mode and button values are decoded into `ClickType`.
+1. The state id and raw mode, button, slot, and changed-slot indexes are validated.
+2. VGui reads the view's transaction cancellation policy.
+3. A configured per-player cooldown is checked for non-drag clicks.
 4. Every global `VGuiListener.onClick` runs.
 5. If all listeners return true, the clicked top-slot `ViewItem` handler runs.
 6. The view-level `onClick` handler runs.
-7. If cancellation is enabled and the same session remains open, VGui sends a full resynchronization.
+7. If cancellation is enabled and the same session remains open, VGui corrects the predicted slots and cursor.
 
-A global listener returning false skips both the item and view handlers. The screen is still resynchronized when cancellation is enabled.
+A malformed or unknown click is cancelled before callbacks. A global listener returning false skips both the item and view handlers and corrects the client even for a pass-through view.
 
 ## ClickType values
 
@@ -93,19 +93,19 @@ Use `onClick` for behavior that is not tied to one item, such as diagnostics or 
 
 ## Transaction cancellation
 
-Cancellation defaults to true. The client may visually predict item movement before receiving the correction, so VGui sends the complete window and clears the cursor after a processed click.
+Cancellation defaults to true. The client may visually predict item movement before receiving the correction, so VGui restores the changed slots and clears the cursor after a processed click. Large or legacy multi-slot operations fall back to a complete window refresh.
 
 Returning false from `cancelClientTransactions()` allows packets to continue toward the backend. The backend did not open the proxy window and may not understand those transactions. This option is only for an integration with a complete packet and inventory strategy.
 
 ## Cooldown
 
-The default cooldown is 50 milliseconds per player. A click arriving sooner does not invoke handlers. When cancellation is active, it still causes a resync.
+The cooldown is disabled by default. If configured, a click arriving sooner does not invoke handlers and is still corrected. Drag start/add/end packets bypass the cooldown so quick-craft sequences remain coherent.
 
 ```java
 .clickCooldown(Duration.ofMillis(150))
 ```
 
-Use zero to disable. Negative durations also become a nonpositive millisecond value, which effectively disables the timing check, but explicit zero is clearer.
+Use zero to disable. The builder rejects negative durations.
 
 ## Threading
 

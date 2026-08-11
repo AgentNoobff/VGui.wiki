@@ -15,6 +15,11 @@ The constructor receives:
 
 During construction, VGui loads PacketEvents if no API singleton exists. During `ProxyInitializeEvent`, it initializes VGui and registers `/vgui`. During `ProxyShutdownEvent`, it closes sessions and performs owned PacketEvents cleanup.
 
+The standalone artifact embeds the PacketEvents API, Velocity adapter, and common
+runtime modules that this bootstrap calls. PacketEvents' own plugin descriptor and
+Netty classes are excluded, leaving exactly one Velocity entry point and using the
+Netty version supplied by the proxy.
+
 ## Plugin id
 
 The runtime id is `vgui`. Dependent plugins must declare it:
@@ -39,11 +44,13 @@ The demo covers:
 
 The command is intended for administrators and developers, not as an end-user interface.
 
-## PacketEvents coexistence
+## PacketEvents ownership
 
-If PacketEvents is already installed by another plugin, VGui logs that it is reusing the API. It registers its listeners but does not assume ownership of initialization termination.
-
-If no API exists, VGui builds one using its own plugin container and data directory. It then owns the lifecycle.
+The standalone jar builds the embedded PacketEvents API using VGui's plugin container
+and data directory, and owns that API's lifecycle. Reuse in a shaded integration is
+possible only when both integrations intentionally share the same API classes and
+class loader. A separately loaded, unrelocated PacketEvents copy is not assumed to be
+the same singleton; test any such coexistence before production.
 
 ## Data directory
 

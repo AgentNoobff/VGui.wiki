@@ -9,7 +9,9 @@ This guide installs VGui as a standalone Velocity plugin, adds the API to anothe
 - Maven or Gradle for the dependent plugin
 - VGui on the proxy at runtime
 
-PacketEvents does not have to be installed separately. VGui loads PacketEvents when no plugin has installed it yet. If another plugin owns the PacketEvents API, VGui reuses it and does not terminate it during shutdown.
+PacketEvents does not have to be installed separately. The standalone VGui release
+contains the PacketEvents runtime modules it needs and manages that API for its own
+lifecycle. Do not add a separate PacketEvents plugin solely for VGui.
 
 ## 1. Install VGui
 
@@ -17,7 +19,7 @@ Download the [latest stable jar](https://github.com/AgentNoobff/VGUI/releases/la
 
 The stable asset is always named `vgui.jar`. The URL follows the latest GitHub release and does not contain a release number.
 
-On startup, look for messages confirming that PacketEvents was loaded or reused and that the VGui service initialized.
+On startup, look for messages confirming that PacketEvents and the VGui service initialized.
 
 ## 2. Add the compile dependency
 

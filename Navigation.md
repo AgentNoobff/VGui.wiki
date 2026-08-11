@@ -30,7 +30,7 @@ if (!click.back()) {
 }
 ```
 
-`back()` returns true when an entry was reopened. Reopening does not push the current view back into history, so moving backward consumes the stack normally.
+`back()` returns true when an entry was reopened. The entry is consumed only after reopening succeeds. Reopening does not push the current view back into history, so moving backward consumes the stack normally.
 
 `ViewItem.backButton(item)` implements this exact behavior: back if possible, otherwise close.
 
@@ -40,7 +40,7 @@ Each player history stores at most ten entries. When an eleventh entry is pushed
 
 ## Context restoration
 
-History stores the previous `View` and `ViewContext`. It does not store `ViewContents`.
+History stores the previous `View`, `ViewContext`, and current live title. It does not store `ViewContents`.
 
 When the player returns:
 
@@ -57,7 +57,7 @@ A disconnect also clears inventory tracking and window-id allocation state.
 
 ## Backend overrides
 
-If a backend server opens or closes a window while a proxy view is active, VGui ends the proxy session with `CloseReason.OVERRIDDEN`. The backend takes control, and VGui clears the navigation history to avoid reopening stale proxy state unexpectedly.
+If a backend connection completes or a backend server opens or closes a window while a proxy view is active, VGui ends the proxy session with `CloseReason.OVERRIDDEN`. The backend takes control, and VGui clears the navigation history to avoid reopening stale proxy state unexpectedly.
 
 ## Lazy submenus
 

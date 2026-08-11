@@ -63,7 +63,9 @@ The internal confirmed marker prevents `onCancel` from running for the same succ
 
 ## Cancellation behavior
 
-`onCancel` runs for normal unconfirmed closure, backend override, disconnect, or shutdown. It does not run for `CloseReason.SWITCHED`, so opening another proxy view from the prompt is treated as navigation rather than cancellation.
+`onCancel` runs for every unconfirmed closure, including replacement with
+`CloseReason.SWITCHED`, backend override, disconnect, and shutdown. Consequently,
+future-based prompts always complete with `null` when navigation replaces them.
 
 ## Validating input
 

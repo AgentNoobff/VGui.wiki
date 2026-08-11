@@ -78,13 +78,19 @@ Listeners are held in a copy-on-write list. Register stable listener instances r
 
 ## Click veto
 
-Every global listener receives the click. If any returns false, item and view handlers are skipped. Other listeners still run because VGui collects the final allowed result rather than stopping at the first veto.
+Every global listener receives the click while its originating session remains current.
+If any returns false, item and view handlers are skipped. Other listeners still run
+because VGui collects the final allowed result rather than stopping at the first veto.
 
-The click packet remains subject to the view's cancellation policy. With default cancellation, the client is resynchronized even after a veto.
+A veto always cancels and resynchronizes the click, including for a view that otherwise
+allows transaction pass-through. An exception from a click listener is logged and
+treated as a veto so permission and audit gates fail closed.
 
 ## Error isolation
 
-VGui catches exceptions from view and listener callbacks, logs them, and continues session cleanup or dispatch where possible. Do not rely on this as normal control flow. A failed `onOpen` can leave a partially populated view.
+VGui catches exceptions from view and listener callbacks and logs them. A failed
+`onOpen` aborts that session and fires its close lifecycle; ordinary open/close
+listener failures remain isolated. Do not rely on exceptions as normal control flow.
 
 ## Task cleanup
 
@@ -92,7 +98,8 @@ All scheduled update tasks attached to the session are cancelled before close ca
 
 ## Shutdown
 
-On proxy shutdown, VGui closes all sessions with `SHUTDOWN`. If VGui created the PacketEvents API, it terminates it afterward. If another plugin owned PacketEvents, VGui leaves it alone.
+On proxy shutdown, VGui rejects new opens, closes all sessions with `SHUTDOWN`, and
+then terminates the PacketEvents API owned by the standalone bootstrap.
 
 ## Listener uses
 

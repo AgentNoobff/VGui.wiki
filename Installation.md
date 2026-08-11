@@ -6,6 +6,10 @@ VGui supports a standalone plugin model and a shaded-library model. The standalo
 
 Download [vgui.jar from the latest release](https://github.com/AgentNoobff/VGUI/releases/latest/download/vgui.jar) and place it in `plugins/` on the Velocity proxy.
 
+This jar is self-contained for VGui's PacketEvents usage: it embeds PacketEvents' API,
+Velocity adapter, and common runtime modules while relying on Velocity for Netty. A
+separate PacketEvents plugin is optional rather than required.
+
 The release workflow publishes three stable asset names:
 
 - `vgui.jar` for the runtime plugin
@@ -95,12 +99,11 @@ public final class MyPlugin {
 
 ## PacketEvents ownership
 
-There are two supported startup paths:
-
-1. No PacketEvents API exists. VGui creates, loads, initializes, and later terminates it.
-2. Another plugin has already installed PacketEvents. VGui reuses it and leaves its lifecycle to the owner.
-
-Do not bundle a second unrelocated PacketEvents copy casually. Conflicting API singletons or class loaders can break packet listeners.
+The standalone release embeds the PacketEvents runtime modules, creates the API with
+VGui's plugin container, and terminates it during normal shutdown. The bootstrap can
+reuse an API only when a shaded integration deliberately shares the same PacketEvents
+classes and class loader. Do not assume that a separately loaded plugin exposes the
+same singleton; conflicting unrelocated copies require explicit live validation.
 
 ## Offline build
 
