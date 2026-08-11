@@ -1,0 +1,129 @@
+# Installation
+
+VGui supports a standalone plugin model and a shaded-library model. The standalone model is recommended because one VGui installation can serve multiple Velocity plugins.
+
+## Runtime installation
+
+Download [vgui.jar from the latest release](https://github.com/AgentNoobff/VGUI/releases/latest/download/vgui.jar) and place it in `plugins/` on the Velocity proxy.
+
+The release workflow publishes three stable asset names:
+
+- `vgui.jar` for the runtime plugin
+- `vgui-sources.jar` for source attachment
+- `vgui-javadoc.jar` for offline API documentation
+
+The files do not contain a version in their asset name. The plugin descriptor and manifest still record the actual build version.
+
+## Maven dependency
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.AgentNoobff</groupId>
+        <artifactId>VGUI</artifactId>
+        <version>main-SNAPSHOT</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
+```
+
+For a release build, replace `main-SNAPSHOT` with the tag shown by the [latest release](https://github.com/AgentNoobff/VGUI/releases/latest), using `vX.Y.Z` syntax.
+
+`provided` is correct when `vgui.jar` supplies the API at runtime. It prevents Maven from embedding VGui into your plugin jar.
+
+## Gradle Kotlin DSL
+
+```kotlin
+repositories {
+    maven("https://jitpack.io") {
+        content {
+            includeGroup("com.github.AgentNoobff")
+        }
+    }
+}
+
+dependencies {
+    compileOnly("com.github.AgentNoobff:VGUI:main-SNAPSHOT")
+}
+```
+
+## Gradle Groovy DSL
+
+```groovy
+repositories {
+    maven {
+        url = uri('https://jitpack.io')
+        content {
+            includeGroup 'com.github.AgentNoobff'
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'com.github.AgentNoobff:VGUI:main-SNAPSHOT'
+}
+```
+
+Repository content filters prevent Gradle from asking JitPack for unrelated dependencies.
+
+## Dynamic and pinned versions
+
+`main-SNAPSHOT` follows the latest commit on `main`. It is convenient for integration testing and updates when JitPack refreshes the snapshot. It is not a stable contract.
+
+A release tag is immutable and reproducible. Production plugins should pin a release tag, then update it deliberately. Dependabot or Renovate can automate those update pull requests in consumer repositories.
+
+## Private repository state
+
+The VGui repository remains private until the owner makes it public. Public JitPack resolution cannot access a private repository. Private JitPack customers may use a token, but ordinary consumers should wait until the repository is public.
+
+No GitHub package token is needed once the source repository is public. JitPack builds the tagged source and serves Maven artifacts directly.
+
+## Velocity dependency declaration
+
+The compile dependency does not control Velocity load order. Declare VGui in the dependent plugin's annotation:
+
+```java
+@Plugin(
+    id = "myplugin",
+    name = "My Plugin",
+    dependencies = @Dependency(id = "vgui")
+)
+public final class MyPlugin {
+}
+```
+
+## PacketEvents ownership
+
+There are two supported startup paths:
+
+1. No PacketEvents API exists. VGui creates, loads, initializes, and later terminates it.
+2. Another plugin has already installed PacketEvents. VGui reuses it and leaves its lifecycle to the owner.
+
+Do not bundle a second unrelocated PacketEvents copy casually. Conflicting API singletons or class loaders can break packet listeners.
+
+## Offline build
+
+Clone the repository and use the included Maven Wrapper:
+
+```bash
+./mvnw clean verify
+```
+
+Windows PowerShell:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+The main jar is written to `target/`. Local installation into the Maven cache is available with `./mvnw install`.
+
+## Javadocs and domains
+
+A separate domain is not required. GitHub Pages hosts the generated API documentation at [agentnoobff.github.io/VGUI](https://agentnoobff.github.io/VGUI/). The Pages workflow waits while the repository is private and publishes after the repository becomes public and Pages is enabled.

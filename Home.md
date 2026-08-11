@@ -8,21 +8,21 @@ This Wiki documents the complete public API, deployment options, packet behavior
 
 | Goal | Page |
 | --- | --- |
-| Install VGui and open a first menu | [Getting Started](Getting-Started.md) |
-| Add VGui to Maven or Gradle | [Installation](Installation.md) |
-| Understand views, contents, and context | [Core Concepts](Core-Concepts.md) |
-| Build menus with every available view type | [View Types and Builders](View-Types-and-Builders.md) |
-| Design character-mask layouts | [Layouts and Slots](Layouts-and-Slots.md) |
-| Build items, skulls, buttons, and actions | [Items and Skulls](Items-and-Skulls.md) |
-| Handle every click type | [Click Handling](Click-Handling.md) |
-| Change open menus and schedule updates | [Contents and Updates](Contents-and-Updates.md) |
-| Store per-player state | [Context and State](Context-and-State.md) |
-| Open submenus and go back | [Navigation](Navigation.md) |
-| Build paged menus | [Pagination](Pagination.md) |
-| Collect text with an anvil | [Anvil Input](Anvil-Input.md) |
-| Use lifecycle callbacks and global listeners | [Lifecycle and Listeners](Lifecycle-and-Listeners.md) |
-| Copy complete examples | [Examples and Recipes](Examples-and-Recipes.md) |
-| Diagnose a failure | [Troubleshooting](Troubleshooting.md) |
+| Install VGui and open a first menu | [Getting Started](Getting-Started) |
+| Add VGui to Maven or Gradle | [Installation](Installation) |
+| Understand views, contents, and context | [Core Concepts](Core-Concepts) |
+| Build menus with every available view type | [View Types and Builders](View-Types-and-Builders) |
+| Design character-mask layouts | [Layouts and Slots](Layouts-and-Slots) |
+| Build items, skulls, buttons, and actions | [Items and Skulls](Items-and-Skulls) |
+| Handle every click type | [Click Handling](Click-Handling) |
+| Change open menus and schedule updates | [Contents and Updates](Contents-and-Updates) |
+| Store per-player state | [Context and State](Context-and-State) |
+| Open submenus and go back | [Navigation](Navigation) |
+| Build paged menus | [Pagination](Pagination) |
+| Collect text with an anvil | [Anvil Input](Anvil-Input) |
+| Use lifecycle callbacks and global listeners | [Lifecycle and Listeners](Lifecycle-and-Listeners) |
+| Copy complete examples | [Examples and Recipes](Examples-and-Recipes) |
+| Diagnose a failure | [Troubleshooting](Troubleshooting) |
 
 ## What VGui controls
 
@@ -48,11 +48,11 @@ The generated [API Javadocs](https://agentnoobff.github.io/VGUI/) provide signat
 
 Use the standalone VGui plugin for most networks. A dependent plugin declares the `vgui` plugin dependency and compiles against VGui with `provided` or `compileOnly` scope.
 
-Shading is available for plugins that must be self-contained. Shaded integrations must relocate the VGui package and call the bootstrap lifecycle methods themselves. See [Shading VGui](Shading-VGui.md).
+Shading is available for plugins that must be self-contained. Shaded integrations must relocate the VGui package and call the bootstrap lifecycle methods themselves. See [Shading VGui](Shading-VGui).
 
 ## Current support baseline
 
-The current source builds with Java 21 and the latest stable Java 21 compatible Velocity API. PacketEvents, Velocity, test, Maven plugin, and GitHub Actions versions are centralized and monitored by Dependabot. See [Compatibility](Compatibility.md) for the difference between a compiled path and a live-tested combination.
+The current source builds with Java 21 and the latest stable Java 21 compatible Velocity API. PacketEvents, Velocity, test, Maven plugin, and GitHub Actions versions are centralized and monitored by Dependabot. See [Compatibility](Compatibility) for the difference between a compiled path and a live-tested combination.
 
 ## Project links
 
