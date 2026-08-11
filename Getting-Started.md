@@ -39,7 +39,7 @@ Add JitPack and the VGui dependency. Use `main-SNAPSHOT` while developing agains
 </dependency>
 ```
 
-JitPack can fetch the project only after the repository is public, unless the consumer has private JitPack access. See [Installation](Installation) for Gradle and private-repository details.
+JitPack can fetch the project directly from the repository. See [Installation](Installation) for Gradle and dependency details.
 
 ## 3. Declare the runtime plugin dependency
 

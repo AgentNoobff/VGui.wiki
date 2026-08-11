@@ -44,13 +44,10 @@ Open the view after the player connection lifecycle is ready. Check PacketEvents
 
 For JitPack:
 
-- confirm the repository is public or provide private JitPack credentials;
 - add `https://jitpack.io` as a repository;
 - use `com.github.AgentNoobff:VGUI` with `main-SNAPSHOT` or a real `vX.Y.Z` tag;
 - ensure the tag build succeeds on JitPack;
 - refresh Maven or Gradle snapshot caches when using `main-SNAPSHOT`.
-
-The repository remains inaccessible to ordinary JitPack builds while private.
 
 ## Maven uses the wrong Java
 
@@ -116,7 +113,7 @@ A separate domain is not required. GitHub Pages is configured for this repositor
 ## Workflow remains queued or skipped
 
 - Build runs on pushes to main, pull requests, and manual dispatch.
-- Dependency review is intentionally skipped while the repository is private.
+- Dependency review runs on pull requests.
 - Release runs only for tags beginning with `v`.
 
 Check repository Actions permissions, Pages configuration, branch rules, and any environment protection rules.

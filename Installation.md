@@ -79,12 +79,6 @@ Repository content filters prevent Gradle from asking JitPack for unrelated depe
 
 A release tag is immutable and reproducible. Production plugins should pin a release tag, then update it deliberately. Dependabot or Renovate can automate those update pull requests in consumer repositories.
 
-## Private repository state
-
-The VGui repository remains private until the owner makes it public. Public JitPack resolution cannot access a private repository. Private JitPack customers may use a token, but ordinary consumers should wait until the repository is public.
-
-No GitHub package token is needed once the source repository is public. JitPack builds the tagged source and serves Maven artifacts directly.
-
 ## Velocity dependency declaration
 
 The compile dependency does not control Velocity load order. Declare VGui in the dependent plugin's annotation:
@@ -126,4 +120,4 @@ The main jar is written to `target/`. Local installation into the Maven cache is
 
 ## Javadocs and domains
 
-A separate domain is not required. GitHub Pages hosts the generated API documentation at [agentnoobff.github.io/VGUI](https://agentnoobff.github.io/VGUI/). Pages is configured for this repository with HTTPS, and the workflow publishes from `main` even while the source repository remains private.
+A separate domain is not required. GitHub Pages hosts the generated API documentation at [agentnoobff.github.io/VGUI](https://agentnoobff.github.io/VGUI/). Pages is configured for this repository with HTTPS, and the workflow publishes from `main`.
